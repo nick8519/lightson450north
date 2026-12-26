@@ -336,6 +336,165 @@ address {
 }
 
 
+/* Donation note that opens with the page
+   The border is a string of lights: one drawing holds the wire and unlit
+   bulbs, and two more hold the lit bulbs, which take turns glowing. */
+
+@media (max-width: 47.99rem) {
+  html:has(.note[open]) {
+    overflow: hidden;
+  }
+}
+
+.note {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0.75rem;
+  border: 0;
+  background: rgb(4 22 15 / 0.9);
+  color: var(--pine);
+}
+
+.note[open] {
+  display: grid;
+  place-items: center;
+}
+
+.note::backdrop {
+  background: none;
+}
+
+.note-form {
+  display: contents;
+}
+
+/* Invisible button behind the note, so tapping anywhere outside closes it */
+.note-outside {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.note-card {
+  --wire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='152' viewBox='0 0 152 152'%3E%3Cdefs%3E%3C/defs%3E%3Cg id='s'%3E%3Cpath d='M23.5 28C23.5 25 25 23.5 28 23.5C32 23.5 36 20.5 40 20.5S48 23.5 52 23.5C56 23.5 60 20.5 64 20.5S72 23.5 76 23.5C80 23.5 84 20.5 88 20.5S96 23.5 100 23.5C104 23.5 108 20.5 112 20.5S120 23.5 124 23.5' fill='none' stroke='%235a9468' stroke-width='2'/%3E%3Cg transform='translate(40 20.5)'%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%237d2529'/%3E%3Cpath d='M-2.5-5.5h5V.5h-5z' fill='%235a9468'/%3E%3C/g%3E%3Cg transform='translate(64 20.5)'%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%238a6f28'/%3E%3Cpath d='M-2.5-5.5h5V.5h-5z' fill='%235a9468'/%3E%3C/g%3E%3Cg transform='translate(88 20.5)'%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%232c6a38'/%3E%3Cpath d='M-2.5-5.5h5V.5h-5z' fill='%235a9468'/%3E%3C/g%3E%3Cg transform='translate(112 20.5)'%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%232c4688'/%3E%3Cpath d='M-2.5-5.5h5V.5h-5z' fill='%235a9468'/%3E%3C/g%3E%3Cg transform='translate(24.5 24.5)rotate(-45)'%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%238a6f28'/%3E%3Cpath d='M-2.5-5.5h5V.5h-5z' fill='%235a9468'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23s' transform='rotate(90 76 76)'/%3E%3Cuse href='%23s' transform='rotate(180 76 76)'/%3E%3Cuse href='%23s' transform='rotate(270 76 76)'/%3E%3C/svg%3E");
+  --lit-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='152' viewBox='0 0 152 152'%3E%3Cdefs%3E%3CradialGradient id='red'%3E%3Cstop offset='.3' stop-color='%23ff4d4d' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23ff4d4d' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='green'%3E%3Cstop offset='.3' stop-color='%2363dc6c' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%2363dc6c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg id='s'%3E%3Cg transform='translate(40 20.5)'%3E%3Ccircle cy='-11' r='11' fill='url(%23red)'/%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%23ff4d4d'/%3E%3Cpath d='M-1.6-14.5q-1.6 2.5-1.4 5' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(88 20.5)'%3E%3Ccircle cy='-11' r='11' fill='url(%23green)'/%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%2363dc6c'/%3E%3Cpath d='M-1.6-14.5q-1.6 2.5-1.4 5' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23s' transform='rotate(90 76 76)'/%3E%3Cuse href='%23s' transform='rotate(180 76 76)'/%3E%3Cuse href='%23s' transform='rotate(270 76 76)'/%3E%3C/svg%3E");
+  --lit-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='152' viewBox='0 0 152 152'%3E%3Cdefs%3E%3CradialGradient id='gold'%3E%3Cstop offset='.3' stop-color='%23ffd257' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23ffd257' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='blue'%3E%3Cstop offset='.3' stop-color='%235b8cff' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%235b8cff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg id='s'%3E%3Cg transform='translate(64 20.5)'%3E%3Ccircle cy='-11' r='11' fill='url(%23gold)'/%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%23ffd257'/%3E%3Cpath d='M-1.6-14.5q-1.6 2.5-1.4 5' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(112 20.5)'%3E%3Ccircle cy='-11' r='11' fill='url(%23blue)'/%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%235b8cff'/%3E%3Cpath d='M-1.6-14.5q-1.6 2.5-1.4 5' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(24.5 24.5)rotate(-45)'%3E%3Ccircle cy='-11' r='11' fill='url(%23gold)'/%3E%3Cpath d='M0-19C4-15 5-11.5 4.6-8.8 4.3-6 2.4-4.5 0-4.5S-4.3-6-4.6-8.8C-5-11.5-4-15 0-19z' fill='%23ffd257'/%3E%3Cpath d='M-1.6-14.5q-1.6 2.5-1.4 5' fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23s' transform='rotate(90 76 76)'/%3E%3Cuse href='%23s' transform='rotate(180 76 76)'/%3E%3Cuse href='%23s' transform='rotate(270 76 76)'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 33rem;
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100svh - 1.5rem);
+  border: 28px solid transparent;
+  border-image: var(--wire) 28 / 28px round;
+  border-radius: 36px;
+  background: #fff8e9 padding-box;
+  outline: none;
+}
+
+.note-card::before,
+.note-card::after {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  border: 28px solid transparent;
+  pointer-events: none;
+  animation: twinkle 1.8s ease-in-out infinite alternate;
+}
+
+.note-card::before {
+  border-image: var(--lit-a) 28 / 28px round;
+}
+
+.note-card::after {
+  border-image: var(--lit-b) 28 / 28px round;
+  animation-delay: -1.8s;
+}
+
+@keyframes twinkle {
+  from { opacity: 1; }
+  to   { opacity: 0.2; }
+}
+
+.note-text {
+  min-height: 0;
+  padding: 1.25rem 1.25rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.note-text h2 {
+  margin: 0 2.25rem 0.5rem 0;
+}
+
+.note-text p {
+  margin: 0 0 0.75rem;
+}
+
+.note-text strong {
+  color: var(--berry-deep);
+  font-weight: 600;
+}
+
+.note-close {
+  flex: none;
+  margin: 0.25rem 1.25rem 1.125rem;
+  border-color: var(--pine);
+  background: var(--pine);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.note-x {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--pine);
+  cursor: pointer;
+}
+
+.note-x svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (hover: hover) {
+  .note-close:hover {
+    background: var(--horizon);
+  }
+
+  .note-x:hover {
+    background: rgb(18 64 46 / 0.1);
+  }
+}
+
+.note-close:focus-visible,
+.note-x:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 2px;
+}
+
+
 /* Short phones: tighten up so "No thanks" stays on the first screen */
 
 @media (max-height: 620px) and (max-width: 47.99rem) {
@@ -362,6 +521,44 @@ address {
 
   .button-skip {
     margin-top: 0.5rem;
+  }
+}
+
+
+/* Most phones: tighten up the donation note so it fits without scrolling */
+
+@media (max-height: 700px) and (max-width: 47.99rem) {
+  .note {
+    padding: 0.25rem;
+  }
+
+  .note-card {
+    max-height: calc(100vh - 0.5rem);
+    max-height: calc(100svh - 0.5rem);
+  }
+
+  .note-text {
+    padding: 0.75rem 1rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .note-text p {
+    margin-bottom: 0.5rem;
+  }
+
+  .note-close {
+    margin: 0.25rem 1rem 0.75rem;
+  }
+}
+
+
+/* Narrow phones: the show's name gets the full second line of the note's heading */
+
+@media (max-width: 24.99rem) {
+  .note-text h2 {
+    margin-right: 0;
+    font-size: 1.375rem;
   }
 }
 
@@ -394,7 +591,9 @@ address {
 
 @media (prefers-reduced-motion: reduce) {
   .snow,
-  .pixel {
+  .pixel,
+  .note-card::before,
+  .note-card::after {
     animation: none;
   }
 }

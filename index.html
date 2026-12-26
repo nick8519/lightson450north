@@ -22,6 +22,39 @@
     <div class="snow snow-near"></div>
   </div>
 
+  <!-- Donation note that opens with the page.
+       To stop showing it, delete everything from here to "End of donation note". -->
+  <dialog class="note" id="note" aria-labelledby="note-title" open>
+    <form class="note-form" method="dialog">
+      <button class="note-outside" tabindex="-1" aria-hidden="true"></button>
+
+      <div class="note-card" tabindex="-1" autofocus>
+        <button class="note-x" aria-label="Close">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+
+        <div class="note-text">
+          <h2 id="note-title">A word from Lights&nbsp;On&nbsp;450&nbsp;North</h2>
+          <p>Many of you have asked me about how you can donate to the show. I am truly honored and grateful that some of you would like to do so. I was hesitant to set that up, because I&rsquo;m not trying to solicit donations. But since so many of you have asked and shown a willingness to give, here is a way to do so.</p>
+          <p>Any donations I receive will be used to add to and improve the show for next year.</p>
+          <p>Please don&rsquo;t feel pressured to donate anything! But if you do, <strong>THANK YOU!</strong></p>
+        </div>
+        <button class="button note-close">Got it</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    // Lets the Esc key close the note too. Every other way of closing works without this.
+    (function () {
+      var note = document.getElementById("note");
+      if (note.showModal) {
+        note.removeAttribute("open");
+        note.showModal();
+      }
+    })();
+  </script>
+  <!-- End of donation note -->
+
   <main class="welcome">
 
     <!-- The logo on a lit-up house -->
