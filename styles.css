@@ -5,7 +5,7 @@
   --horizon: #144633;      /* evergreen sky, bottom */
   --berry: #c71f2d;        /* donation buttons */
   --berry-deep: #a31522;
-  --candle: #f6c453;       /* gold edges and glow */
+  --candle: #f6c453;       /* gold edges, glow and "No thanks" button */
   --snow: #ffffff;
   --snowbank: #f1f7f8;
   --pine: #12402e;         /* text on snow */
@@ -227,10 +227,11 @@ h1 {
 .button-skip {
   width: 100%;
   max-width: 25rem;
-  margin-top: 0.625rem;
+  margin-bottom: 0.625rem;
   padding-inline: 0.5rem;
   border-color: var(--snow);
-  background: var(--night);
+  background: var(--candle);
+  color: var(--night);
   font-size: clamp(0.9rem, 4.5vw, 1.0625rem);
 }
 
@@ -495,7 +496,7 @@ address {
 }
 
 
-/* Short phones: tighten up so "No thanks" stays on the first screen */
+/* Short phones: tighten up so every button stays on the first screen */
 
 @media (max-height: 620px) and (max-width: 47.99rem) {
   .welcome {
@@ -520,7 +521,7 @@ address {
   }
 
   .button-skip {
-    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
   }
 }
 
