@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lights on 450 North | Christmas light show in Michigan City, Indiana</title>
+  <meta name="description" content="Our family's Christmas light show, synchronized to music, in Michigan City, Indiana. Open nightly from Thanksgiving through January 3, 2027.">
+  <meta name="theme-color" content="#0b2e21">
+
+  <link rel="icon" type="image/png" href="FullLogo_Transparent_NoBuffer.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Sansita+Swashed:wght@600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Night sky and falling snow -->
+  <div class="sky" aria-hidden="true">
+    <div class="snow snow-far"></div>
+    <div class="snow snow-mid"></div>
+    <div class="snow snow-near"></div>
+  </div>
+
+  <main class="welcome">
+
+    <!-- The logo on a lit-up house -->
+    <div class="house">
+      <svg class="house-art" viewBox="0 0 400 384" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="lamplight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffaf0"/>
+            <stop offset="1" stop-color="#ffedc4"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Chimney -->
+        <path d="M296 50h30v70h-30z" fill="#9c1c28"/>
+        <path d="M291 52q-1-12 11-12 8-7 17-1 13 0 12 13z" fill="#fff"/>
+
+        <!-- Front wall -->
+        <path d="M38 374V156L200 34l162 122v218z" fill="url(#lamplight)"/>
+
+        <!-- Snow on the roof -->
+        <path d="M5 176Q8 158 22 143 36 128 57 118 78 108 94.5 89.500 111 71 131.500 60.500 152 50 176 27 200 4 223 26 246 48 268 61 290 74 306 90.500 322 107 344 116.500 366 126 379 142 392 158 395 176L200 34z" fill="#fff"/>
+
+        <!-- Roof edge and its pixel lights -->
+        <path d="M12 176L200 34l188 142" fill="none" stroke="#071b13" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="pixels">
+          <path class="pixel pixel-red"   d="M200 34L12 176M200 34L388 176"/>
+          <path class="pixel pixel-gold"  d="M200 34L12 176M200 34L388 176"/>
+          <path class="pixel pixel-green" d="M200 34L12 176M200 34L388 176"/>
+          <path class="pixel pixel-white" d="M200 34L12 176M200 34L388 176"/>
+        </g>
+
+        <!-- Snow at the foot of the house -->
+        <path d="M2 376C10 358 44 354 86 361 140 369 196 357 252 362 304 366 372 350 398 376 400 383 392 384 384 384H16C8 384 0 383 2 376z" fill="#fff"/>
+      </svg>
+      <img class="logo" src="FullLogo_Transparent_NoBuffer.png" width="1280" height="1224" alt="Lights on 450 North">
+    </div>
+
+    <h1>Merry Christmas and welcome!</h1>
+    <p class="ask">If you would like to donate, click a link below.</p>
+
+    <!-- Donation buttons -->
+    <div class="donate">
+      <a class="button button-donate" href="https://cash.app/$LightsOn450North" target="_blank" rel="noopener">Donate with Cash App</a>
+      <a class="button button-donate" href="https://www.paypal.biz/lightson450north" target="_blank" rel="noopener">Donate with PayPal</a>
+      <a class="button button-donate" href="https://venmo.com/u/LightsOn450North" target="_blank" rel="noopener">Donate with Venmo</a>
+    </div>
+
+    <!-- Skip donating and go to the show -->
+    <a class="button button-skip" href="https://lightson450north.remotefalcon.com/remote-falcon">No thanks, I just want to view the show</a>
+
+  </main>
+
+  <!-- Visitor info on the snowbank -->
+  <div class="ground">
+    <svg class="drift" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 58C150 14 320 6 520 38 700 66 860 70 1000 40 1080 24 1150 22 1200 30V90H0z"/>
+    </svg>
+
+    <div class="info">
+      <section>
+        <h2>While you&rsquo;re here</h2>
+        <ul>
+          <li>Please turn off your headlights.</li>
+          <li>Feel free to use our driveway.</li>
+          <li>Please don&rsquo;t block our neighbors&rsquo; driveways.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Show hours</h2>
+        <p>Thanksgiving night through January&nbsp;3,&nbsp;2027</p>
+        <dl>
+          <div><dt>Sunday to Thursday</dt><dd>5 to 10 pm</dd></div>
+          <div><dt>Friday and Saturday</dt><dd>5 to 11 pm</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Where to find us</h2>
+        <address>6833 W 450 North<br>Michigan City, Indiana 46360</address>
+        <a class="button button-facebook" href="https://www.facebook.com/lightson450north" target="_blank" rel="noopener">Visit our Facebook page</a>
+      </section>
+    </div>
+  </div>
+
+</body>
+</html>
